@@ -1,7 +1,20 @@
-# Wellmanifest Python Standard Agent Policy
+# AGENTS.md
 
-This repository specifies the canonical standard for Python runtime environments, developer tooling workflows, PyPI distribution lifecycles, and credential management across the Wellmanifest ecosystem.
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-<!-- wellmanifest:workspace-worktrees:start -->
-Adopt [Wellmanifest Worktrees v5, package 0.5.2](https://github.com/wellmanifest/worktrees/blob/44f1686dd041554649720e171d690944afa49586/docs/information/worktree-layout.md).
-<!-- wellmanifest:workspace-worktrees:end -->
+- Repository: `wellmanifest/python`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
+
+<!-- end wellmanifest:source-links:v1 -->
+
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
+
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
